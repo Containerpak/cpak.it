@@ -102,7 +102,7 @@
                   {lesson.title}
                   {#if lesson.kind === "test"}
                     <span class="block text-xs font-normal text-slate-500">
-                      The test
+                      {m.quiz()}
                     </span>
                   {/if}
                   <span class="sr-only">, {state}</span>

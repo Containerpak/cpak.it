@@ -85,7 +85,7 @@
         class="mt-5 inline-flex items-center gap-2 rounded-full bg-[#4670EC] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#3158c7]"
       >
         {m.read_credential()}
-        <span class="material-symbols-outlined text-lg" aria-hidden="true"
+        <span class="material-symbols-outlined rtl-flip text-lg" aria-hidden="true"
           >arrow_forward</span
         >
       </a>
@@ -193,7 +193,7 @@
         class="mt-10 inline-flex items-center gap-2 rounded-full bg-[#4670EC] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#3158c7] disabled:cursor-not-allowed disabled:bg-slate-300"
       >
         {sending ? m.marking() : m.hand_in()}
-        <span class="material-symbols-outlined text-lg" aria-hidden="true"
+        <span class="material-symbols-outlined rtl-flip text-lg" aria-hidden="true"
           >arrow_forward</span
         >
       </button>

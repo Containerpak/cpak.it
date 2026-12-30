@@ -19,7 +19,7 @@
 			href="/announcements"
 			class="inline-flex items-center gap-1 text-sm font-semibold text-[#3E7BFF] hover:text-[#3158c7]"
 		>
-			<span class="material-symbols-outlined text-base">arrow_back</span>
+			<span class="material-symbols-outlined rtl-flip text-base">arrow_back</span>
 			Announcements
 		</a>
 		<p class="mt-12 text-sm font-semibold tracking-[0.16em] text-[#3E7BFF] uppercase">

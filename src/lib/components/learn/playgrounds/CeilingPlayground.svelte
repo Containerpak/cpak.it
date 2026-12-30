@@ -144,7 +144,7 @@
   </header>
 
   <div class="grid min-h-[34rem] lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)]">
-    <div class="min-w-0 border-b border-slate-800 lg:border-r lg:border-b-0">
+    <div class="min-w-0 border-b border-slate-800 lg:border-e lg:border-b-0">
       <div class="flex overflow-x-auto border-b border-slate-800 bg-slate-900">
         {#each [
           ["manifest", "cpak.json"],

@@ -19,7 +19,7 @@
       href="/announcements"
       class="inline-flex items-center gap-1 text-sm font-semibold text-[#3E7BFF] hover:text-[#3158c7]"
     >
-      <span class="material-symbols-outlined text-base">arrow_back</span>
+      <span class="material-symbols-outlined rtl-flip text-base">arrow_back</span>
       Announcements
     </a>
     <p
@@ -148,7 +148,7 @@ cpak health github.com/example/app --instance app-prod`}</code
         class="inline-flex items-center gap-2 rounded-full bg-[#3E7BFF] px-6 py-3 font-semibold text-white transition hover:brightness-110"
       >
         Configure a persistent service
-        <span class="material-symbols-outlined">arrow_forward</span>
+        <span class="material-symbols-outlined rtl-flip">arrow_forward</span>
       </a>
       <a
         href="https://github.com/Containerpak/cpak/releases/tag/v2.12.0"

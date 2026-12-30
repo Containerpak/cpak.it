@@ -1,6 +1,9 @@
 <script lang="ts">
+	import * as m from "$lib/paraglide/messages.js";
+
 	export let cat: {
 		name: string;
+		label?: string;
 		icon: string;
 		color: string;
 		count: number;
@@ -11,7 +14,7 @@
 	};
 
 	$: total = cat.count + (cat.flathubCount ?? 0);
-	$: label = `${total} package${total !== 1 ? 's' : ''}${cat.flathubCount ? '*' : ''}`;
+	$: label = `${m.store_category_package_count({ count: String(total) })}${cat.flathubCount ? '*' : ''}`;
 	$: visibleIcons = cat.appIcons.slice(0, cat.featured ? 5 : 3);
 </script>
 
@@ -61,7 +64,7 @@
 					? 'text-4xl font-bold text-gray-900'
 					: 'text-2xl font-semibold text-gray-900'}
 			>
-				{cat.name}
+				{cat.label ?? cat.name}
 			</h2>
 			<p
 				class={cat.featured
@@ -73,7 +76,7 @@
 		</div>
 
 		{#if visibleIcons.length}
-			<div class="mt-5 flex shrink-0 items-center -space-x-2 pr-10 pb-1">
+			<div class="mt-5 flex shrink-0 items-center -space-x-2 pe-10 pb-1">
 				{#each visibleIcons as url}
 					<img
 						src={url}
@@ -94,12 +97,12 @@
 		{:else}
 			<div class="mt-5 flex items-center gap-2 text-sm font-medium text-gray-500">
 				<span class="material-symbols-outlined text-lg">inventory_2</span>
-				Packages coming soon
+				{m.store_packages_coming_soon()}
 			</div>
 		{/if}
 
 		<span
-			class="material-symbols-outlined absolute right-0 bottom-0 text-gray-500 transition duration-300 group-hover:translate-x-1 group-hover:text-gray-900"
+			class="material-symbols-outlined rtl-flip absolute end-0 bottom-0 text-gray-500 transition duration-300 group-hover:translate-x-1 group-hover:text-gray-900 rtl:group-hover:-translate-x-1"
 		>
 			arrow_forward
 		</span>

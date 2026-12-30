@@ -112,7 +112,45 @@ const SECTION_TRANSLATIONS = {
         "Trova il repository corretto, verifica una modifica e inviala al progetto.",
     },
   ],
+  ar: [
+    {
+      id: "start",
+      title: "ابدأ هنا",
+      description: "ثبّت cpak، وافهم نموذجه، وشغّل تطبيقك الأول.",
+    },
+    {
+      id: "packages",
+      title: "ابنِ الحزم",
+      description:
+        "أنشئ البيانات والصور والتبعيات وحزم SDK والإصدارات القابلة لإعادة الإنتاج.",
+    },
+    {
+      id: "runtime",
+      title: "بيئة التشغيل والأمان",
+      description:
+        "تعلّم كيف يعمل العزل والأذونات والوسطاء والحزم المتداخلة.",
+    },
+    {
+      id: "operations",
+      title: "تشغيل cpak",
+      description:
+        "أدر التحديثات والتخزين والتشخيص والاستعادة والأتمتة.",
+    },
+    {
+      id: "project",
+      title: "ساهم",
+      description:
+        "اعثر على المستودع المناسب، واختبر التغيير، وأرسله إلى المشروع.",
+    },
+  ],
 } as const;
+
+type Locale = "en" | "es" | "it" | "ar";
+type TranslatedLocale = keyof typeof SECTION_TRANSLATIONS;
+
+function hasSectionTranslations(locale: Locale): locale is TranslatedLocale {
+  return locale in SECTION_TRANSLATIONS;
+}
 
 export const docSections = ENGLISH_SECTIONS;
 
@@ -123,7 +161,7 @@ const sources = import.meta.glob("/src/content/docs/*.md", {
 }) as Record<string, string>;
 
 const localizedSources = import.meta.glob(
-  "/src/content/docs-localized/{es,it}/*.md",
+  "/src/content/docs-localized/{es,it,ar}/*.md",
   {
     query: "?raw",
     import: "default",
@@ -193,20 +231,28 @@ export const groupedArticles = docSections.map((section) => ({
   articles: articles.filter((article) => article.section === section.id),
 }));
 
-export function getLocalizedArticles(locale: "en" | "es" | "it") {
-  if (locale === "en") return articles;
+export function getLocalizedArticles(locale: Locale) {
+  if (!hasSectionTranslations(locale)) return articles;
+  const localized = Object.entries(localizedSources).filter(([path]) =>
+    path.includes(`/docs-localized/${locale}/`),
+  );
+  const translatedSlugs = new Set(
+    localized.map(([path, source]) => parseArticle(path, source).slug),
+  );
+  const fallback = Object.entries(sources).filter(
+    ([path, source]) => !translatedSlugs.has(parseArticle(path, source).slug),
+  );
   return sortedArticles(
-    Object.entries(localizedSources).filter(([path]) =>
-      path.includes(`/docs-localized/${locale}/`),
-    ),
+    [...localized, ...fallback],
     SECTION_TRANSLATIONS[locale],
   );
 }
 
-export function getGroupedArticles(locale: "en" | "es" | "it") {
+export function getGroupedArticles(locale: Locale) {
   const localizedArticles = getLocalizedArticles(locale);
-  const sections =
-    locale === "en" ? ENGLISH_SECTIONS : SECTION_TRANSLATIONS[locale];
+  const sections = hasSectionTranslations(locale)
+    ? SECTION_TRANSLATIONS[locale]
+    : ENGLISH_SECTIONS;
   return sections.map((section) => ({
     ...section,
     articles: localizedArticles.filter(
@@ -215,14 +261,11 @@ export function getGroupedArticles(locale: "en" | "es" | "it") {
   }));
 }
 
-export function getArticle(slug: string, locale: "en" | "es" | "it" = "en") {
+export function getArticle(slug: string, locale: Locale = "en") {
   return getLocalizedArticles(locale).find((article) => article.slug === slug);
 }
 
-export function getArticleNeighbors(
-  slug: string,
-  locale: "en" | "es" | "it" = "en",
-) {
+export function getArticleNeighbors(slug: string, locale: Locale = "en") {
   const localizedArticles = getLocalizedArticles(locale);
   const index = localizedArticles.findIndex((article) => article.slug === slug);
   return {

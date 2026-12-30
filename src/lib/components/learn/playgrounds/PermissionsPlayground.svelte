@@ -292,17 +292,17 @@
     </header>
 
     <div class="grid min-h-[34rem] @4xl:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
-      <div class="min-w-0 border-b border-slate-800 @4xl:border-r @4xl:border-b-0">
+      <div class="min-w-0 border-b border-slate-800 @4xl:border-e @4xl:border-b-0">
         <div
           class="flex h-10 items-center border-b border-slate-800 bg-slate-900 px-4"
         >
           <span class="font-mono text-xs text-slate-200">cpak.json</span>
           {#if !manifest}
-            <span class="ml-auto text-xs text-red-300">{m.permissions_json_error()}</span>
+            <span class="ms-auto text-xs text-red-300">{m.permissions_json_error()}</span>
           {:else if validation && !validation.valid}
-            <span class="ml-auto text-xs text-amber-300">{m.permissions_refused()}</span>
+            <span class="ms-auto text-xs text-amber-300">{m.permissions_refused()}</span>
           {:else if validation?.valid}
-            <span class="ml-auto text-xs text-emerald-300">{m.permissions_valid()}</span>
+            <span class="ms-auto text-xs text-emerald-300">{m.permissions_valid()}</span>
           {/if}
         </div>
         <label for="permissions-manifest" class="sr-only">{m.permissions_manifest_label()}</label>
@@ -431,9 +431,9 @@
           autocomplete="off"
           spellcheck="false"
           placeholder="help"
-          class="min-w-0 flex-1 border-0 bg-transparent px-3 py-3 pr-24 font-mono text-sm text-white placeholder:text-slate-600 focus:ring-0 focus:outline-none"
+          class="min-w-0 flex-1 border-0 bg-transparent px-3 py-3 pe-24 font-mono text-sm text-white placeholder:text-slate-600 focus:ring-0 focus:outline-none"
         />
-        <span class="pointer-events-none absolute right-5 hidden text-xs text-slate-600 sm:inline">{m.permissions_enter_to_run()}</span>
+        <span class="pointer-events-none absolute end-5 hidden text-xs text-slate-600 sm:inline">{m.permissions_enter_to_run()}</span>
       </form>
     </div>
   </section>

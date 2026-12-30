@@ -9,11 +9,18 @@ import {
   storeAssetBase,
 } from "$lib/store";
 import { FLATHUB_ONLY_CATEGORIES } from "$lib/flathub";
+import { getLocale } from "$lib/paraglide/runtime.js";
+import * as m from "$lib/paraglide/messages.js";
+import {
+  localizeCategory,
+  localizeCategoryDescription,
+} from "$lib/store-i18n";
 
 export const load: PageLoad = async ({ data, fetch, setHeaders }) => {
   const store = await fetchStore(fetch);
   if (!store) error(502, "The Store catalog is temporarily unavailable");
 
+  const locale = getLocale();
   const flathub = data.flathub ?? {};
   const metas = {
     ...Object.fromEntries(
@@ -33,15 +40,21 @@ export const load: PageLoad = async ({ data, fetch, setHeaders }) => {
       );
       return {
         name,
+        label: localizeCategory(name, locale),
         icon: meta.icon,
         color: meta.color,
         count: origins.length,
         flathubCount: flathub[name]?.count ?? 0,
         appIcons: [...cpakIcons, ...(flathub[name]?.icons ?? [])].slice(0, 8),
-        description:
+        description: localizeCategoryDescription(
+          name,
+          locale,
           CATEGORY_DESCRIPTIONS[name] ??
-          FLATHUB_ONLY_CATEGORIES[name]?.description ??
-          "Browse packages in this category.",
+            FLATHUB_ONLY_CATEGORIES[name]?.description ??
+            m.store_category_fallback_description({
+              category: localizeCategory(name, locale),
+            }),
+        ),
       };
     })
     .filter((category) => category.count + category.flathubCount > 0)
@@ -74,7 +87,7 @@ export const load: PageLoad = async ({ data, fetch, setHeaders }) => {
     },
   });
 
-  setHeaders({ "cache-control": "public, max-age=300, s-maxage=3600" });
+  setHeaders({ "cache-control": "private, max-age=300", vary: "Cookie" });
   const flathubCount = Object.values(flathub).reduce((sum, item) => sum + item.count, 0);
   return { categories, packageCount: packages.length, flathubCount, schema };
 };

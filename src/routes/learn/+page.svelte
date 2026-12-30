@@ -163,7 +163,7 @@
             class="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#4670EC] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3158c7] focus-visible:ring-2 focus-visible:ring-[#3E7BFF] focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             {state.label}
-            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined rtl-flip text-base" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
         </article>
@@ -194,7 +194,7 @@
               <span class="mt-2 text-sm leading-6 text-gray-600">{m.exam_summary({ questions: String(exam.questions), pass: String(Math.round(exam.pass * 100)) })}</span>
               <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#4670EC] no-underline group-hover:no-underline">
                 {m.view_exam()}
-                <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+                <span class="material-symbols-outlined rtl-flip text-base" aria-hidden="true">arrow_forward</span>
               </span>
             </a>
           </li>
@@ -226,7 +226,7 @@
           <span class="mt-2 flex-1 text-sm leading-6 text-gray-600">{tool.sentence}</span>
           <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#4670EC] no-underline group-hover:no-underline">
             {m.open_workspace()}
-            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined rtl-flip text-base" aria-hidden="true">arrow_forward</span>
           </span>
         </a>
         </li>

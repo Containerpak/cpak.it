@@ -10,6 +10,7 @@
     { value: "en", label: "English", short: "EN" },
     { value: "it", label: "Italiano", short: "IT" },
     { value: "es", label: "Español", short: "ES" },
+    { value: "ar", label: "العربية", short: "AR" },
   ];
 
   let menu: HTMLDetailsElement;
@@ -36,7 +37,7 @@
   </summary>
 
   <div
-    class="language-popover absolute top-12 right-0 z-50 w-40 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl"
+    class="language-popover absolute end-0 top-12 z-50 w-40 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl"
   >
     {#each options as option}
       <button
@@ -45,7 +46,7 @@
         lang={option.value}
         aria-current={locale === option.value ? "true" : undefined}
         class:language-option-selected={locale === option.value}
-        class="language-option flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition"
+        class="language-option flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-sm transition"
       >
         <span class="flex-1">{option.label}</span>
         {#if locale === option.value}

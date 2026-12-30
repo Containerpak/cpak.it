@@ -10,8 +10,8 @@
 </script>
 
 <Seo
-	title="cpak Store - Linux applications distributed with OCI"
-	description={`Browse ${data.packageCount + data.flathubCount} Linux applications, developer tools, games and complete desktop environments packaged for cpak.`}
+	title={m.store_seo_title()}
+	description={m.store_seo_description({ count: String(data.packageCount + data.flathubCount) })}
 	path="/store"
 	structuredData={data.schema}
 />

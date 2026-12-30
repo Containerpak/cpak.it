@@ -1,38 +1,35 @@
 <script lang="ts">
   import Header from "$lib/components/Header.svelte";
   import Footer from "$lib/components/Footer.svelte";
+  import * as m from "$lib/paraglide/messages.js";
 
   const methods = [
     {
       name: "GitHub Sponsors",
-      tag: "Recommended",
-      description:
-        "Support Containerpak development through GitHub with a recurring contribution.",
+      tag: m.support_tag_recommended(),
+      description: m.support_github_desc(),
       href: "https://github.com/sponsors/Containerpak",
       icon: "favorite",
       primary: true,
     },
     {
       name: "PayPal",
-      tag: "One-time or recurring",
-      description:
-        "Contribute once or set up a recurring donation through PayPal.",
+      tag: m.support_tag_recurring(),
+      description: m.support_paypal_desc(),
       href: "https://www.paypal.com/donate?hosted_button_id=HM2VKUH5STU4J",
       icon: "payments",
     },
     {
       name: "Patreon",
-      tag: "Monthly",
-      description:
-        "Back Mirko Brombin and the open projects he maintains each month.",
+      tag: m.support_tag_monthly(),
+      description: m.support_patreon_desc(),
       href: "https://www.patreon.com/MirkoBrombin",
       icon: "calendar_month",
     },
     {
-      name: "Bank transfer",
-      tag: "Direct",
-      description:
-        "Use the direct account details below when platforms are not a good fit.",
+      name: m.support_bank_title(),
+      tag: m.support_tag_direct(),
+      description: m.support_bank_desc(),
       href: "#bank",
       icon: "account_balance",
     },
@@ -63,11 +60,8 @@
 </script>
 
 <svelte:head>
-  <title>Support cpak</title>
-  <meta
-    name="description"
-    content="Fund independent development of cpak and its application ecosystem."
-  />
+  <title>{m.support_seo_title()}</title>
+  <meta name="description" content={m.support_seo_description()} />
 </svelte:head>
 
 <Header />
@@ -76,17 +70,15 @@
   <section class="border-b border-slate-200 bg-white">
     <div class="mx-auto max-w-7xl px-6 py-24 text-center">
       <p class="text-sm font-semibold tracking-wide text-[#4670EC] uppercase">
-        Independent software
+        {m.support_eyebrow()}
       </p>
       <h1
         class="mx-auto mt-4 max-w-4xl text-5xl font-extrabold tracking-tight text-gray-950 sm:text-6xl"
       >
-        Help cpak grow past the experiment.
+        {m.support_title()}
       </h1>
       <p class="mx-auto mt-6 max-w-3xl text-xl leading-8 text-gray-600">
-        cpak, its runtime, official packages, SDKs, Store, and compatibility
-        work are maintained as an independent project. Funding buys the time
-        needed to test more hardware and keep releases moving.
+        {m.support_intro()}
       </p>
     </div>
   </section>
@@ -129,9 +121,9 @@
           <span
             class="mt-6 inline-flex items-center gap-2 text-sm font-semibold"
           >
-            Open {method.name}
+            {m.support_open({ name: method.name })}
             <span
-              class="material-symbols-outlined text-lg transition group-hover:translate-x-1"
+              class="material-symbols-outlined rtl-flip text-lg transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
               >arrow_forward</span
             >
           </span>
@@ -144,45 +136,38 @@
     <div class="mx-auto max-w-7xl px-6 py-20">
       <div class="max-w-3xl">
         <p class="text-sm font-semibold tracking-wide text-[#4670EC] uppercase">
-          What support pays for
+          {m.support_pays_eyebrow()}
         </p>
         <h2 class="mt-3 text-4xl font-bold tracking-tight text-gray-950">
-          The work behind a package that simply opens.
+          {m.support_pays_title()}
         </h2>
         <p class="mt-5 text-lg leading-8 text-gray-600">
-          A cpak release is more than the command itself. It includes kernel
-          compatibility, runtime isolation, package recipes, application
-          testing, documentation, and maintenance of shared images across
-          architectures.
+          {m.support_pays_intro()}
         </p>
       </div>
       <div class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <h3 class="font-semibold text-gray-950">Compatibility lab</h3>
+          <h3 class="font-semibold text-gray-950">{m.support_lab_title()}</h3>
           <p class="mt-2 text-sm leading-6 text-gray-600">
-            GPUs, display servers, distributions, kernels, init systems, and
-            real desktop applications.
+            {m.support_lab_desc()}
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-950">Core runtime</h3>
+          <h3 class="font-semibold text-gray-950">{m.support_core_title()}</h3>
           <p class="mt-2 text-sm leading-6 text-gray-600">
-            Store transactions, sandbox boundaries, brokers, updates, rollback,
-            and recovery.
+            {m.support_core_desc()}
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-950">Official packages</h3>
+          <h3 class="font-semibold text-gray-950">{m.support_packages_title()}</h3>
           <p class="mt-2 text-sm leading-6 text-gray-600">
-            Current images, dependency work, multiarch CI, SDKs, icons, and
-            desktop integration.
+            {m.support_packages_desc()}
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-950">Developer access</h3>
+          <h3 class="font-semibold text-gray-950">{m.support_access_title()}</h3>
           <p class="mt-2 text-sm leading-6 text-gray-600">
-            Documentation, examples, schemas, diagnostics, and a Store that can
-            be understood before install.
+            {m.support_access_desc()}
           </p>
         </div>
       </div>
@@ -195,16 +180,16 @@
   >
     <div>
       <p class="text-sm font-semibold tracking-wide text-[#4670EC] uppercase">
-        Direct transfer
+        {m.support_direct_eyebrow()}
       </p>
-      <h2 class="mt-3 text-3xl font-bold text-gray-950">Bank details</h2>
+      <h2 class="mt-3 text-3xl font-bold text-gray-950">{m.support_bank_title()}</h2>
       <div class="mt-7 rounded-3xl border border-slate-200 bg-white p-7">
         <dl class="space-y-5">
           <div>
             <dt
               class="text-xs font-semibold tracking-wide text-slate-500 uppercase"
             >
-              Account holder
+              {m.support_account_holder()}
             </dt>
             <dd class="mt-1 font-mono text-sm text-gray-950">Mirko Brombin</dd>
           </div>
@@ -232,9 +217,9 @@
 
     <div>
       <p class="text-sm font-semibold tracking-wide text-[#4670EC] uppercase">
-        Crypto
+        {m.support_crypto_eyebrow()}
       </p>
-      <h2 class="mt-3 text-3xl font-bold text-gray-950">Verified addresses</h2>
+      <h2 class="mt-3 text-3xl font-bold text-gray-950">{m.support_crypto_title()}</h2>
       <div
         class="mt-7 divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200 bg-white"
       >
@@ -259,16 +244,15 @@
       class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 py-16 md:flex-row md:items-center"
     >
       <div>
-        <h2 class="text-3xl font-bold">Company sponsorship</h2>
+        <h2 class="text-3xl font-bold">{m.support_company_title()}</h2>
         <p class="mt-3 max-w-2xl leading-7 text-slate-300">
-          Support testing and development as a company and discuss how your
-          organization can appear on the project website.
+          {m.support_company_desc()}
         </p>
       </div>
       <a
         href="mailto:brombin94@gmail.com?subject=cpak%20sponsorship"
         class="shrink-0 rounded-full bg-white px-6 py-3 font-semibold text-slate-950 hover:bg-slate-100"
-        >Get in touch</a
+        >{m.support_get_in_touch()}</a
       >
     </div>
   </section>

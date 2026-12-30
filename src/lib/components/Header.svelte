@@ -117,7 +117,7 @@
         aria-label={m.back()}
         class="hidden cursor-pointer items-center rounded-full bg-transparent p-2 text-gray-700 shadow-none transition duration-200 hover:bg-white hover:shadow-sm sm:flex"
       >
-        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="material-symbols-outlined rtl-flip">arrow_back</span>
       </button>
     {/if}
     <div class="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -140,7 +140,7 @@
       {#if inLearn}
         <span
           aria-hidden="true"
-          class="h-6 w-0 shrink-0 border-l border-slate-200"
+          class="h-6 w-0 shrink-0 border-s border-slate-200"
         ></span>
         <a
           href="/learn"
@@ -249,7 +249,7 @@
               {#if showAccountMenu}
                 <div
                   role="menu"
-                  class="header-popover absolute right-0 z-30 mt-2 w-60 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
+                  class="header-popover absolute end-0 z-30 mt-2 w-60 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
                 >
                   <p class="px-4 py-2 text-xs text-gray-500">
                     {m.signed_in_as()}
@@ -282,7 +282,7 @@
                     <button
                       role="menuitem"
                       type="submit"
-                      class="block w-full px-4 py-2 text-left text-sm text-gray-900 hover:bg-slate-100"
+                      class="block w-full px-4 py-2 text-start text-sm text-gray-900 hover:bg-slate-100"
                       >{m.sign_out()}</button
                     >
                   </form>
@@ -327,7 +327,7 @@
     </div>
   </div>
   {#if showMobileMenu}
-    <div class="absolute top-full left-0 w-full bg-white shadow-md lg:hidden">
+    <div class="absolute top-full start-0 w-full bg-white shadow-md lg:hidden">
       <a
         href="/docs"
         class="block px-6 py-4 text-sm font-medium text-gray-900 hover:bg-slate-100"
@@ -356,7 +356,7 @@
           <form method="POST" action="/learn/account?/signout">
             <button
               type="submit"
-              class="block w-full px-6 py-4 text-left text-sm font-medium text-gray-900 hover:bg-slate-100"
+              class="block w-full px-6 py-4 text-start text-sm font-medium text-gray-900 hover:bg-slate-100"
               >{m.sign_out()}</button
             >
           </form>

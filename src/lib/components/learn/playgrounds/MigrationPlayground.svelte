@@ -115,7 +115,7 @@
   </header>
 
   <div class="grid min-h-[34rem] lg:grid-cols-2">
-    <div class="min-w-0 border-b border-slate-800 lg:border-r lg:border-b-0">
+    <div class="min-w-0 border-b border-slate-800 lg:border-e lg:border-b-0">
       <div class="border-b border-slate-800 bg-slate-900 px-4 py-3 font-mono text-xs text-slate-300">{m.migration_before()}</div>
       <label for="migration-editor" class="sr-only">{m.migration_editor_label()}</label>
       <textarea

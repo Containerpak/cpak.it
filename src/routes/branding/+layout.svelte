@@ -15,7 +15,7 @@
 
   <nav class="bg-white shadow">
     <div class="scrollbar-hidden mx-auto max-w-7xl overflow-x-auto px-6">
-      <ul class="flex w-max space-x-8 py-4">
+      <ul class="flex w-max gap-8 py-4">
         <li>
           <a
             href="/branding"

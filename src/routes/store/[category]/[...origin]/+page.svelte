@@ -2,6 +2,14 @@
 	import { onMount, tick } from 'svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { renderMarkdown } from '$lib/markdown';
+	import * as m from '$lib/paraglide/messages.js';
+	import { getLocale } from '$lib/paraglide/runtime.js';
+	import {
+		localizeAccessMode,
+		localizeCategory,
+		localizeFilePickerLabel,
+		localizePermission,
+	} from '$lib/store-i18n';
 	export let data: any;
 
 	type PermissionObject = Record<string, boolean | string | string[]>;
@@ -19,7 +27,7 @@
 		broad?: boolean;
 	};
 
-	const permissions: Record<string, PermissionInfo> = {
+	const basePermissions: Record<string, PermissionInfo> = {
 		displayX11: {
 			label: 'Isolated X11 display',
 			description: 'Shows application windows through a private X11 compatibility display.',
@@ -185,6 +193,14 @@
 			icon: 'history',
 		},
 	};
+	const locale = getLocale();
+	const permissions: Record<string, PermissionInfo> = Object.fromEntries(
+		Object.entries(basePermissions).map(([key, info]) => [
+			key,
+			localizePermission(key, locale, info),
+		]),
+	);
+	const categoryLabel = data.categoryLabel ?? localizeCategory(data.category, locale);
 	const overrides = data.pkg.cpak.override as Record<string, PermissionValue>;
 	const permissionEntries = Object.entries(overrides).filter(([key]) => permissions[key]);
 	const isGranted = (value: PermissionValue) => {
@@ -200,11 +216,14 @@
 				.map((entry) => {
 					if (typeof entry === 'string') return entry;
 					const path = Array.isArray(entry.path) ? entry.path.join(', ') : entry.path;
-					const access = Array.isArray(entry.access)
-						? entry.access.join(', ')
+					const accessValues = Array.isArray(entry.access)
+						? entry.access
 						: typeof entry.access === 'string'
-							? entry.access.replace('-', ' ')
-							: '';
+							? [entry.access]
+							: [];
+					const access = accessValues
+						.map((mode) => localizeAccessMode(mode, locale))
+						.join(', ');
 					return `${path} (${access})`;
 				})
 				.join(', ');
@@ -230,7 +249,7 @@
 			};
 			return Object.entries(value)
 				.filter(([key, enabled]) => labels[key] && enabled === true)
-				.map(([key]) => labels[key])
+				.map(([key]) => localizeFilePickerLabel(key, locale, labels[key]))
 				.join(', ');
 		}
 		if (key === 'allowedHostCommands' && Array.isArray(value)) return value.join(', ');
@@ -289,11 +308,15 @@
 
 <Seo
 	title={flathub
-		? `${data.pkg.name} for Linux - Install from Flathub with cpak`
-		: `${data.pkg.name} for Linux - Install with cpak`}
+		? m.store_flathub_seo_title({ name: data.pkg.name })
+		: m.store_package_seo_title({ name: data.pkg.name })}
 	description={flathub
-		? `Install ${data.pkg.name} from Flathub with cpak, without Flatpak on the system. ${data.pkg.description}`
-		: `Install ${data.pkg.name} ${data.pkg.version} on Linux with cpak. ${data.pkg.description}`}
+		? m.store_flathub_seo_description({ name: data.pkg.name, description: data.pkg.description })
+		: m.store_package_seo_description({
+				name: data.pkg.name,
+				version: data.pkg.version,
+				description: data.pkg.description,
+			})}
 	path={data.canonicalPath}
 	image={data.pkg.icon}
 	type="product"
@@ -304,13 +327,13 @@
 	class="package-page mx-auto max-w-5xl space-y-14 px-6 py-16"
 	style="--category-color: {data.categoryMeta.color}; --category-soft: {data.categoryMeta.color}1a;"
 >
-	<nav class="flex items-center gap-2 text-sm text-gray-500" aria-label="Breadcrumb">
-		<a href="/store" class="hover:text-[#3E7BFF]">Store</a>
-		<span class="material-symbols-outlined text-base">chevron_right</span>
+	<nav class="flex items-center gap-2 text-sm text-gray-500" aria-label={m.store_breadcrumb()}>
+		<a href="/store" class="hover:text-[#3E7BFF]">{m.footer_store()}</a>
+		<span class="material-symbols-outlined rtl-flip text-base">chevron_right</span>
 		<a href={`/store/${encodeURIComponent(data.category)}`} class="hover:text-[#3E7BFF]">
-			{data.category}
+			{categoryLabel}
 		</a>
-		<span class="material-symbols-outlined text-base">chevron_right</span>
+		<span class="material-symbols-outlined rtl-flip text-base">chevron_right</span>
 		<span>{data.pkg.name}</span>
 	</nav>
 	<section
@@ -321,7 +344,7 @@
 				src={data.pkg.icon}
 				alt=""
 				aria-hidden="true"
-				class="absolute -top-20 -right-8 h-72 w-72 rotate-12 object-contain opacity-[0.055] grayscale"
+				class="absolute -top-20 -end-8 h-72 w-72 rotate-12 object-contain opacity-[0.055] grayscale"
 			/>
 			<div class="package-hero-fade absolute inset-0"></div>
 		</div>
@@ -329,17 +352,17 @@
 		<div class="relative z-10 flex items-center gap-6">
 			<img
 				src={data.pkg.icon}
-				alt={`${data.pkg.name} icon`}
+				alt={m.store_icon_alt({ name: data.pkg.name })}
 				class="h-24 w-24 shrink-0 object-contain"
 			/>
 			<div class="min-w-0">
 				<p class="mb-2 text-sm font-semibold" style="color: {data.categoryMeta.color}">
-					{data.category}{flathub ? ' · Flathub' : ''}
+					{categoryLabel}{flathub ? ' · Flathub' : ''}
 				</p>
 				<h1 class="text-4xl font-extrabold text-gray-900">
 					{data.pkg.name}
 					{#if data.pkg.version}
-						<span class="ml-2 align-middle text-sm font-semibold text-gray-500"
+						<span class="ms-2 align-middle text-sm font-semibold text-gray-500"
 							>v{data.pkg.version}</span
 						>
 					{/if}
@@ -353,52 +376,52 @@
 			{#if flathub}
 				<button
 					on:click={copyInstall}
-					class="rounded-l-2xl px-5 py-3 font-semibold text-white shadow-lg transition hover:brightness-110"
+					class="rounded-s-2xl px-5 py-3 font-semibold text-white shadow-lg transition hover:brightness-110"
 					style="background-color: {data.categoryMeta.color}"
 				>
-					{copied ? 'Command copied' : 'Copy install command'}
+					{copied ? m.store_command_copied() : m.store_copy_install_command()}
 				</button>
 			{:else}
 				<a
 					href={installerPath}
-					class="rounded-l-2xl px-5 py-3 font-semibold text-white shadow-lg transition hover:brightness-110"
+					class="rounded-s-2xl px-5 py-3 font-semibold text-white shadow-lg transition hover:brightness-110"
 					style="background-color: {data.categoryMeta.color}"
 				>
-					Download installer
+					{m.store_download_installer()}
 				</a>
 			{/if}
 			<button
 				on:click={toggleDropdown}
-				class="flex items-center justify-center rounded-r-2xl border-l border-white/20 px-3 py-3 text-white shadow-lg transition hover:brightness-110"
+				class="flex items-center justify-center rounded-e-2xl border-s border-white/20 px-3 py-3 text-white shadow-lg transition hover:brightness-110"
 				style="background-color: {data.categoryMeta.color}"
-				aria-label="Installation options"
+				aria-label={m.store_installation_options()}
 			>
 				<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
 			</button>
 			{#if showTooltip}
 				<div
-					class="absolute top-12 left-1/2 z-10 mb-2 w-[calc(100vw-3rem)] max-w-80 -translate-x-1/2 overflow-hidden rounded-xl border border-gray-700 bg-gray-800 text-gray-100 shadow-xl sm:right-0 sm:left-auto sm:w-80 sm:translate-x-0"
+					class="absolute top-12 start-1/2 z-10 mb-2 w-[calc(100vw-3rem)] max-w-80 -translate-x-1/2 overflow-hidden rounded-xl border border-gray-700 bg-gray-800 text-gray-100 shadow-xl sm:end-0 sm:start-auto sm:w-80 sm:translate-x-0 rtl:translate-x-1/2 sm:rtl:translate-x-0"
 				>
 					<div class="flex items-center justify-between border-b border-gray-700 px-3 py-2">
 						<div class="flex items-center gap-2">
 							<span class="material-symbols-outlined text-gray-400">terminal</span>
-							<span class="text-sm font-medium">Install Command</span>
+							<span class="text-sm font-medium">{m.store_install_command()}</span>
 						</div>
 						<button
 							on:click={() => (showTooltip = false)}
 							class="p-1 text-gray-400 hover:text-gray-200"
-							aria-label="Close"
+							aria-label={m.store_close()}
 						>
 							<span class="material-symbols-outlined">close</span>
 						</button>
 					</div>
 					<button
 						on:click={copyInstall}
-						class="flex w-full items-center justify-between gap-4 border-b border-gray-700 px-4 py-3 text-left hover:bg-gray-700"
+						class="flex w-full items-center justify-between gap-4 border-b border-gray-700 px-4 py-3 text-start hover:bg-gray-700"
 					>
 						<span>
 							<strong class="block text-sm"
-								>{copied ? 'Command copied' : 'Copy install command'}</strong
+								>{copied ? m.store_command_copied() : m.store_copy_install_command()}</strong
 							>
 							<code class="block truncate text-xs text-gray-400">{cmd}</code>
 						</span>
@@ -407,11 +430,11 @@
 					{#if !flathub}
 					<button
 						on:click={copyInstallerURL}
-						class="flex w-full items-center justify-between gap-4 border-b border-gray-700 px-4 py-3 text-left hover:bg-gray-700"
+						class="flex w-full items-center justify-between gap-4 border-b border-gray-700 px-4 py-3 text-start hover:bg-gray-700"
 					>
 						<span>
 							<strong class="block text-sm"
-								>{directCopied ? 'URL copied' : 'Copy direct installer URL'}</strong
+								>{directCopied ? m.store_url_copied() : m.store_copy_direct_url()}</strong
 							>
 						</span>
 						<span class="material-symbols-outlined text-base">link</span>
@@ -421,7 +444,7 @@
 						href={flathub ? '/docs/flathub' : '/docs/quick-start'}
 						class="block w-full rounded-b-lg bg-gray-700 py-2 text-center text-white transition hover:bg-gray-900"
 					>
-						View documentation
+						{m.store_view_documentation()}
 					</a>
 				</div>
 			{/if}
@@ -434,12 +457,10 @@
 		>
 			<span class="material-symbols-outlined text-xl">info</span>
 			<div>
-				<p class="font-semibold">From Flathub, not verified with cpak</p>
+				<p class="font-semibold">{m.store_flathub_unverified()}</p>
 				<p class="mt-1 leading-6">
-					This app comes from Flathub and has not been tested with cpak yet. cpak checks it
-					against the Flathub signing key and runs it in its own sandbox, without Flatpak on the
-					system, but some features may not work.
-					<a href="/docs/flathub" class="font-semibold underline">How Flathub apps work in cpak</a>
+					{m.store_flathub_unverified_body()}
+					<a href="/docs/flathub" class="font-semibold underline">{m.store_flathub_how()}</a>
 				</p>
 			</div>
 		</section>
@@ -450,7 +471,7 @@
 			<div class="overflow-hidden rounded-3xl">
 				<div
 					class="flex transition-transform duration-500 ease-in-out"
-					style="transform: translateX(calc(-100% * {idx}));"
+					style={`transform: translateX(calc(${locale === 'ar' ? '' : '-'}100% * ${idx}));`}
 				>
 					{#each slides as src}
 						<div class="flex aspect-video w-full flex-shrink-0 items-center justify-center p-3">
@@ -462,7 +483,10 @@
 							{:else}
 								<img
 									{src}
-									alt={`${data.pkg.name} screenshot ${idx + 1}`}
+									alt={m.store_screenshot_alt({
+										name: data.pkg.name,
+										number: String(idx + 1),
+									})}
 									class="h-full w-full rounded-2xl object-contain"
 								/>
 							{/if}
@@ -473,15 +497,15 @@
 
 			<button
 				on:click={prev}
-				class="carousel-control absolute top-1/2 left-3 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/80 p-2 shadow-lg backdrop-blur transition hover:bg-white"
+				class="carousel-control absolute top-1/2 start-3 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/80 p-2 shadow-lg backdrop-blur transition hover:bg-white"
 			>
-				<span class="material-symbols-outlined">chevron_left</span>
+				<span class="material-symbols-outlined rtl-flip">chevron_left</span>
 			</button>
 			<button
 				on:click={next}
-				class="carousel-control absolute top-1/2 right-3 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/80 p-2 shadow-lg backdrop-blur transition hover:bg-white"
+				class="carousel-control absolute top-1/2 end-3 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/80 p-2 shadow-lg backdrop-blur transition hover:bg-white"
 			>
-				<span class="material-symbols-outlined">chevron_right</span>
+				<span class="material-symbols-outlined rtl-flip">chevron_right</span>
 			</button>
 
 			<div class="mt-4 flex justify-center gap-2">
@@ -508,25 +532,25 @@
 
 	{#if flathub}
 	<section class="package-surface rounded-3xl border border-slate-200 p-6 shadow-sm">
-		<h2 class="mb-5 text-xl font-semibold text-gray-900">Package details</h2>
+		<h2 class="mb-5 text-xl font-semibold text-gray-900">{m.store_package_details()}</h2>
 		<dl class="grid grid-cols-1 gap-x-10 gap-y-6 text-sm text-gray-700 sm:grid-cols-2">
 			<div class="min-w-0">
-				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">Application ID</dt>
+				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">{m.store_application_id()}</dt>
 				<dd class="mt-1 min-w-0 break-words">{data.pkg.origin}</dd>
 			</div>
 			<div class="min-w-0">
-				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">Source</dt>
+				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">{m.store_source()}</dt>
 				<dd class="mt-1 min-w-0 break-words">Flathub</dd>
 			</div>
 			{#if flathub.developer}
 				<div class="min-w-0">
-					<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">Developer</dt>
+					<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">{m.store_developer()}</dt>
 					<dd class="mt-1 min-w-0 break-words">{flathub.developer}</dd>
 				</div>
 			{/if}
 			{#if flathub.license}
 				<div class="min-w-0">
-					<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">License</dt>
+					<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">{m.store_license()}</dt>
 					<dd class="mt-1 min-w-0 break-words">{flathub.license}</dd>
 				</div>
 			{/if}
@@ -534,7 +558,7 @@
 	</section>
 
 	<section class="text-sm text-gray-500">
-		<h2 class="mb-2 text-lg font-medium text-gray-900">Links</h2>
+		<h2 class="mb-2 text-lg font-medium text-gray-900">{m.store_links()}</h2>
 		<ul class="list-inside list-disc space-y-1">
 			{#each flathub.links as link}
 				<li>
@@ -548,8 +572,8 @@
 	{:else}
 	<section>
 		<div class="mb-5">
-			<h2 class="text-2xl font-semibold text-gray-900">Permissions</h2>
-			<p class="mt-1 text-sm text-gray-500">What this package can access on your system.</p>
+			<h2 class="text-2xl font-semibold text-gray-900">{m.store_permissions()}</h2>
+			<p class="mt-1 text-sm text-gray-500">{m.store_permissions_intro()}</p>
 		</div>
 		<div class="mb-4 grid auto-rows-fr gap-4 sm:grid-cols-2">
 			{#each permissionEntries.filter(([_, value]) => isGranted(value)) as [key, value]}
@@ -572,7 +596,7 @@
 									? 'rounded-full bg-yellow-100 px-2 py-1 text-xs font-semibold text-yellow-800'
 									: 'rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold text-[#3158c7]'}
 							>
-								{permissions[key].broad ? 'Broad access' : 'Allowed'}
+								{permissions[key].broad ? m.store_broad_access() : m.store_allowed()}
 							</span>
 						</div>
 						<p class="mt-1 text-sm leading-5 text-gray-500">
@@ -594,7 +618,7 @@
 			>
 				<span class="material-symbols-outlined">{showDisabled ? 'expand_less' : 'expand_more'}</span
 				>
-				{showDisabled ? 'Hide disabled permissions' : 'Show disabled permissions'}
+				{showDisabled ? m.store_hide_disabled_permissions() : m.store_show_disabled_permissions()}
 			</button>
 			{#if showDisabled}
 				<div class="grid gap-3 sm:grid-cols-2">
@@ -606,7 +630,7 @@
 								<span class="material-symbols-outlined text-lg">{permissions[key].icon}</span>
 								{permissions[key].label}
 							</span>
-							<span class="text-xs font-medium text-gray-500">Not allowed</span>
+							<span class="text-xs font-medium text-gray-500">{m.store_not_allowed()}</span>
 						</div>
 					{/each}
 				</div>
@@ -615,24 +639,24 @@
 	</section>
 
 	<section class="package-surface rounded-3xl border border-slate-200 p-6 shadow-sm">
-		<h2 class="mb-5 text-xl font-semibold text-gray-900">Package details</h2>
+		<h2 class="mb-5 text-xl font-semibold text-gray-900">{m.store_package_details()}</h2>
 		<dl class="grid grid-cols-1 gap-x-10 gap-y-6 text-sm text-gray-700 sm:grid-cols-2">
 			<div class="min-w-0">
-				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">Origin</dt>
+				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">{m.store_origin()}</dt>
 				<dd class="mt-1 min-w-0 break-words">{data.pkg.origin}</dd>
 			</div>
 			<div class="min-w-0">
-				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">Image</dt>
+				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">{m.store_image()}</dt>
 				<dd class="mt-1 min-w-0 break-words">{data.pkg.cpak.image}</dd>
 			</div>
 			<div class="min-w-0">
-				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">Binaries</dt>
+				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">{m.store_binaries()}</dt>
 				<dd class="mt-1 min-w-0 space-y-1 break-words">
 					{#each data.pkg.cpak.binaries as b}<div>{b}</div>{/each}
 				</dd>
 			</div>
 			<div class="min-w-0">
-				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">Desktop entries</dt>
+				<dt class="text-xs font-semibold tracking-wide text-gray-500 uppercase">{m.store_desktop_entries()}</dt>
 				<dd class="mt-1 min-w-0 space-y-1 break-words">
 					{#each data.pkg.cpak.desktop_entries as d}<div>{d}</div>{/each}
 				</dd>
@@ -650,12 +674,9 @@
 					<span class="material-symbols-outlined">account_tree</span>
 				</span>
 				<span class="min-w-0 flex-1">
-					<strong class="block text-gray-900">Dependencies</strong>
+					<strong class="block text-gray-900">{m.store_dependencies()}</strong>
 					<span class="text-sm text-gray-500">
-						{data.pkg.cpak.dependencies.length} required package{data.pkg.cpak.dependencies
-							.length === 1
-							? ''
-							: 's'}
+						{m.store_required_package_count({ count: String(data.pkg.cpak.dependencies.length) })}
 					</span>
 				</span>
 				<span class="material-symbols-outlined text-gray-500 transition group-open:rotate-180"
@@ -671,7 +692,7 @@
 						</div>
 					{/each}
 				{:else}
-					<p class="py-2 text-sm text-gray-500">This package has no dependencies.</p>
+					<p class="py-2 text-sm text-gray-500">{m.store_no_dependencies()}</p>
 				{/if}
 			</div>
 		</details>
@@ -685,11 +706,9 @@
 					<span class="material-symbols-outlined">extension</span>
 				</span>
 				<span class="min-w-0 flex-1">
-					<strong class="block text-gray-900">Add-ons</strong>
+					<strong class="block text-gray-900">{m.store_addons()}</strong>
 					<span class="text-sm text-gray-500">
-						{data.pkg.cpak.addons.length} optional package{data.pkg.cpak.addons.length === 1
-							? ''
-							: 's'}
+						{m.store_optional_package_count({ count: String(data.pkg.cpak.addons.length) })}
 					</span>
 				</span>
 				<span class="material-symbols-outlined text-gray-500 transition group-open:rotate-180"
@@ -705,14 +724,14 @@
 						</div>
 					{/each}
 				{:else}
-					<p class="py-2 text-sm text-gray-500">This package has no add-ons.</p>
+					<p class="py-2 text-sm text-gray-500">{m.store_no_addons()}</p>
 				{/if}
 			</div>
 		</details>
 	</section>
 
 	<section class="text-sm text-gray-500">
-		<h2 class="mb-2 text-lg font-medium text-gray-900">Raw links</h2>
+		<h2 class="mb-2 text-lg font-medium text-gray-900">{m.store_raw_links()}</h2>
 		<ul class="list-inside list-disc space-y-1">
 			<li>
 				<a
@@ -747,7 +766,7 @@
 	{#if data.related.length}
 		<section>
 			<h2 class="text-2xl font-semibold text-gray-900">
-				More from {data.category}
+				{m.store_more_from_category({ category: categoryLabel })}
 			</h2>
 			<div class="mt-5 grid gap-4 sm:grid-cols-3">
 				{#each data.related as related}
@@ -755,7 +774,7 @@
 						href={related.href ?? `/store/apps/${related.slug}`}
 						class="package-surface rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:shadow-lg"
 					>
-						<img src={related.icon} alt={`${related.name} icon`} class="h-12 w-12 object-contain" />
+						<img src={related.icon} alt={m.store_icon_alt({ name: related.name })} class="h-12 w-12 object-contain" />
 						<h3 class="mt-4 font-semibold text-gray-900">{related.name}</h3>
 						<p class="mt-1 line-clamp-2 text-sm text-gray-500">
 							{related.description}
@@ -784,8 +803,20 @@
 		color: #111827;
 	}
 
+	:global(html[dir='rtl']) .package-hero {
+		background: radial-gradient(circle at 18% 42%, var(--category-soft), transparent 38%);
+	}
+
+	:global(html[dir='rtl']) .package-hero-fade {
+		background: linear-gradient(270deg, transparent 56%, rgb(255 255 255 / 0.78));
+	}
+
 	:global(html[data-theme='dark']) .package-hero-fade {
 		background: linear-gradient(90deg, transparent 56%, rgb(17 24 39 / 0.76));
+	}
+
+	:global(html[data-theme='dark'][dir='rtl']) .package-hero-fade {
+		background: linear-gradient(270deg, transparent 56%, rgb(17 24 39 / 0.76));
 	}
 
 	:global(html[data-theme='dark']) .package-surface {

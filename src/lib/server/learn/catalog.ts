@@ -1,5 +1,8 @@
 import type { Course, Lesson } from "$lib/learn/course";
-import { localizeLearn } from "$lib/server/learn/localize";
+import {
+  localizeLearn,
+  type Locale,
+} from "$lib/server/learn/localize";
 
 export type CourseRecord = {
   course: Course;
@@ -581,7 +584,7 @@ const LESSONS: Record<
 
 export function findCourse(
   slug: string,
-  locale: "en" | "es" | "it" = "en",
+  locale: Locale = "en",
 ): CourseRecord | null {
   const course = COURSES.find((entry) => entry.course.slug === slug);
   return course ? localizeLearn(course, locale) : null;
@@ -590,7 +593,7 @@ export function findCourse(
 export function findLesson(
   courseSlug: string,
   lessonSlug: string,
-  locale: "en" | "es" | "it" = "en",
+  locale: Locale = "en",
 ): LessonRecord | null {
   const held = findCourse(courseSlug, locale);
   if (!held) return null;

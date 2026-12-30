@@ -9,6 +9,12 @@ import {
   storeAssetBase,
 } from "$lib/store";
 import { FLATHUB_ONLY_CATEGORIES, normalizeName } from "$lib/flathub";
+import { getLocale } from "$lib/paraglide/runtime.js";
+import * as m from "$lib/paraglide/messages.js";
+import {
+  localizeCategory,
+  localizeCategoryDescription,
+} from "$lib/store-i18n";
 
 export const load: PageLoad = async ({ data, fetch, params, setHeaders }) => {
   const store = await fetchStore(fetch);
@@ -47,17 +53,22 @@ export const load: PageLoad = async ({ data, fetch, params, setHeaders }) => {
       }
     : null;
 
-  const description =
+  const locale = getLocale();
+  const categoryLabel = localizeCategory(params.category, locale);
+  const description = localizeCategoryDescription(
+    params.category,
+    locale,
     CATEGORY_DESCRIPTIONS[params.category] ??
-    flathubOnly?.description ??
-    `Browse ${params.category} applications packaged for cpak.`;
+      flathubOnly?.description ??
+      m.store_category_fallback_description({ category: categoryLabel }),
+  );
   const path = `/store/${encodeURIComponent(params.category)}`;
   const schema = jsonLd({
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: `${params.category} applications for Linux`,
+        name: m.store_category_seo_title({ category: categoryLabel }),
         description,
         url: `${SITE_URL}${path}`,
         mainEntity: {
@@ -77,13 +88,13 @@ export const load: PageLoad = async ({ data, fetch, params, setHeaders }) => {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Store",
+            name: m.footer_store(),
             item: `${SITE_URL}/store`,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: params.category,
+            name: categoryLabel,
             item: `${SITE_URL}${path}`,
           },
         ],
@@ -91,9 +102,10 @@ export const load: PageLoad = async ({ data, fetch, params, setHeaders }) => {
     ],
   });
 
-  setHeaders({ "cache-control": "public, max-age=300, s-maxage=3600" });
+  setHeaders({ "cache-control": "private, max-age=300", vary: "Cookie" });
   return {
     category: params.category,
+    categoryLabel,
     categoryMeta,
     description,
     packages,

@@ -12,6 +12,12 @@ import {
   flathubInstallCommand,
   isFlathubAppId,
 } from "$lib/flathub";
+import { getLocale } from "$lib/paraglide/runtime.js";
+import {
+  localizeCategory,
+  localizeCategoryDescription,
+  localizeFlathubLinkLabel,
+} from "$lib/store-i18n";
 
 type Screenshot = { sizes?: Array<{ width: string; src: string }> };
 
@@ -36,6 +42,13 @@ export const load: PageServerLoad = async ({ fetch, params, setHeaders }) => {
   if (app.is_eol) error(410, "This application is no longer maintained on Flathub");
 
   const category = categoryForFlathub(app.categories) ?? "Utilities";
+  const locale = getLocale();
+  const categoryLabel = localizeCategory(category, locale);
+  const categoryDescription = localizeCategoryDescription(
+    category,
+    locale,
+    FLATHUB_ONLY_CATEGORIES[category]?.description ?? "",
+  );
   const categoryMeta = store?.categories[category] ??
     (FLATHUB_ONLY_CATEGORIES[category]
       ? {
@@ -77,14 +90,20 @@ export const load: PageServerLoad = async ({ fetch, params, setHeaders }) => {
     { label: "Website", href: urls.homepage },
     { label: "Source code", href: urls.vcs_browser },
     { label: "Report a problem", href: urls.bugtracker },
-  ].filter((link): link is { label: string; href: string } =>
-    Boolean(link.href && /^https:\/\//.test(link.href)),
-  );
+  ]
+    .map((link) => ({
+      label: localizeFlathubLinkLabel(link.label, locale),
+      href: link.href,
+    }))
+    .filter((link): link is { label: string; href: string } =>
+      Boolean(link.href && /^https:\/\//.test(link.href)),
+    );
 
-  setHeaders({ "cache-control": "public, max-age=300, s-maxage=3600" });
+  setHeaders({ "cache-control": "private, max-age=300", vary: "Cookie" });
   return {
     category,
-    categoryDescription: "",
+    categoryLabel,
+    categoryDescription,
     categoryMeta,
     canonicalPath,
     schema: jsonLd({

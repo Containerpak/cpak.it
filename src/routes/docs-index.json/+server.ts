@@ -1,8 +1,11 @@
-import { articles } from "$lib/docs";
+import { getLocalizedArticles } from "$lib/docs";
+import { getLocale } from "$lib/paraglide/runtime.js";
 import { json } from "@sveltejs/kit";
 
-export const GET = () =>
-  json(
+export const GET = () => {
+  const locale = getLocale();
+  const articles = getLocalizedArticles(locale);
+  return json(
     articles.map((article) => ({
       title: article.title,
       url: `/docs/${article.slug}`,
@@ -12,7 +15,9 @@ export const GET = () =>
     })),
     {
       headers: {
-        "cache-control": "public, max-age=300",
+        "cache-control": "private, max-age=300",
+        vary: "Cookie",
       },
     },
   );
+};
