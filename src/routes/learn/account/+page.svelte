@@ -90,7 +90,7 @@
       href="/learn"
       class="text-sm font-medium text-[#4670EC] hover:underline focus-visible:ring-2 focus-visible:ring-[#3E7BFF] focus-visible:outline-none"
     >
-      Learn
+      {m.learn()}
     </a>
     <div
       class="mt-4 flex flex-wrap items-start justify-between gap-x-8 gap-y-6"
@@ -252,7 +252,7 @@
           data-sveltekit-reload
           class="mt-6 inline-flex items-center gap-2 rounded-full bg-[#4670EC] px-6 py-3 text-sm font-semibold text-white hover:brightness-110 focus-visible:ring-2 focus-visible:ring-[#3E7BFF] focus-visible:outline-none"
         >
-          <span class="material-symbols-outlined text-[18px]">login</span>
+          <span class="material-symbols-outlined rtl-flip text-[18px]">login</span>
           {m.account_continue_github()}
         </a>
         <p class="mt-3 text-xs leading-5 text-gray-500">

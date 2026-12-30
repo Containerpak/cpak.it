@@ -1,4 +1,6 @@
 <script lang="ts">
+	import * as m from "$lib/paraglide/messages.js";
+
 	export let pkg: {
 		origin: string;
 		slug: string;
@@ -21,14 +23,14 @@
 		src={pkg.icon}
 		alt=""
 		aria-hidden="true"
-		class="pointer-events-none absolute -top-10 -right-10 h-52 w-52 rotate-12 object-contain opacity-[0.055] grayscale transition duration-500 group-hover:scale-105 group-hover:opacity-[0.09]"
+		class="pointer-events-none absolute -top-10 -end-10 h-52 w-52 rotate-12 object-contain opacity-[0.055] grayscale transition duration-500 group-hover:scale-105 group-hover:opacity-[0.09]"
 	/>
 	<div class="package-fade pointer-events-none absolute inset-0"></div>
 
 	<div class="relative z-10 flex h-full flex-col">
 		<img
 			src={pkg.icon}
-			alt={`${pkg.name} icon`}
+			alt={m.store_icon_alt({ name: pkg.name })}
 			class="h-16 w-16 shrink-0 rounded-full border-2 border-white bg-white object-contain p-1 shadow-sm"
 		/>
 
@@ -47,7 +49,7 @@
 		</div>
 
 		<span
-			class="material-symbols-outlined mt-5 self-end text-gray-500 transition duration-300 group-hover:translate-x-1 group-hover:text-gray-900"
+			class="material-symbols-outlined rtl-flip mt-5 self-end text-gray-500 transition duration-300 group-hover:translate-x-1 group-hover:text-gray-900 rtl:group-hover:-translate-x-1"
 		>
 			arrow_forward
 		</span>

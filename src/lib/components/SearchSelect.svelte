@@ -166,7 +166,7 @@
     aria-controls={`${id}-popover`}
     onclick={toggle}
     onkeydown={handleTriggerKey}
-    class="flex min-w-44 items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 py-1.5 pr-2 pl-3 text-left text-xs text-slate-200 transition hover:border-slate-600 focus:border-[#7DA2FF] focus:ring-2 focus:ring-[#7DA2FF]/25 focus:outline-none"
+    class="flex min-w-44 items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 py-1.5 pe-2 ps-3 text-start text-xs text-slate-200 transition hover:border-slate-600 focus:border-[#7DA2FF] focus:ring-2 focus:ring-[#7DA2FF]/25 focus:outline-none"
   >
     <span class="min-w-0 flex-1 truncate">{selected?.label ?? value}</span>
     <span
@@ -226,7 +226,7 @@
           aria-selected={option.value === value}
           onmouseenter={() => (active = index)}
           onclick={() => select(option)}
-          class={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${active === index ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800/70 hover:text-white"}`}
+          class={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start text-sm transition ${active === index ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800/70 hover:text-white"}`}
         >
           <span class="min-w-0 flex-1 truncate">{option.label}</span>
           {#if option.value === value}

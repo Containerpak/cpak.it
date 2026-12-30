@@ -44,7 +44,7 @@
 					</div>
 					<span class="inline-flex items-center gap-1 font-semibold text-[#3E7BFF]">
 						{m.read_announcement()}
-						<span class="material-symbols-outlined">arrow_forward</span>
+						<span class="material-symbols-outlined rtl-flip">arrow_forward</span>
 					</span>
 				</div>
 			</a>

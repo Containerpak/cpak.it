@@ -136,7 +136,7 @@
       alt="Isometric cubes"
       class="w-96 lg:w-[28rem]"
     />
-    <div class="min-w-0 flex-1 text-center lg:text-left">
+    <div class="min-w-0 flex-1 text-center lg:text-start">
       <h1
         class="text-balance text-6xl leading-tight font-extrabold tracking-tight text-gray-900 lg:text-7xl"
       >
@@ -182,17 +182,17 @@
         class="inline-flex shrink-0 items-center gap-1 font-semibold text-[#3E7BFF] hover:text-[#3158c7]"
       >
         {m.home_store_all()}
-        <span class="material-symbols-outlined">arrow_forward</span>
+        <span class="material-symbols-outlined rtl-flip">arrow_forward</span>
       </a>
     </div>
 
     <div
-      class="mt-14 grid divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-3"
+      class="mt-14 grid divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:rtl:divide-x-reverse lg:grid-cols-3"
     >
       {#each featuredApps as app}
         <a
           href={app.href}
-          class="group flex gap-4 px-0 py-7 sm:px-7 sm:first:pl-0 lg:first:pl-0 lg:odd:px-7"
+          class="group flex gap-4 px-0 py-7 sm:px-7 sm:first:ps-0 lg:first:ps-0 lg:odd:px-7"
         >
           <img
             src={app.icon}
@@ -204,7 +204,7 @@
               class="flex items-center gap-1 font-semibold text-gray-900 group-hover:text-[#3E7BFF]"
             >
               {app.name}
-              <span class="material-symbols-outlined text-base"
+              <span class="material-symbols-outlined rtl-flip text-base"
                 >arrow_outward</span
               >
             </span>
@@ -238,7 +238,7 @@
       class="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-[#4670EC] px-7 py-3 font-semibold text-white transition hover:bg-[#3158c7] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
     >
       {m.home_learn_action()}
-      <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      <span class="material-symbols-outlined rtl-flip" aria-hidden="true">arrow_forward</span>
     </a>
   </div>
 </section>
@@ -255,7 +255,7 @@
         class="inline-flex cursor-pointer items-center text-[#4670EC] hover:text-[#435280] focus:outline-none"
       >
         {m.learn_more()}
-        <span class="material-symbols-outlined ml-1">arrow_forward</span>
+        <span class="material-symbols-outlined rtl-flip ms-1">arrow_forward</span>
       </button>
     </div>
   {/each}
@@ -265,7 +265,7 @@
   <div
     class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-6 py-12 sm:flex-row"
   >
-    <div class="space-y-2 text-center sm:text-left">
+    <div class="space-y-2 text-center sm:text-start">
       <h2 class="text-xl font-semibold">{m.home_everywhere()}</h2>
       <p class="text-black">
         {m.home_everywhere_intro()}
@@ -301,14 +301,14 @@
       class="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-lg bg-white shadow-xl sm:flex-row"
     >
       <aside
-        class="w-full overflow-auto border-b border-gray-200 bg-gray-50 sm:w-1/3 sm:border-r sm:border-b-0"
+        class="w-full overflow-auto border-b border-gray-200 bg-gray-50 sm:w-1/3 sm:border-e sm:border-b-0"
       >
         <ul>
           {#each features as f}
             <li>
               <button
                 on:click={() => (active = f.id)}
-                class="w-full cursor-pointer px-4 py-3 text-left text-sm hover:bg-gray-100 {f.id ===
+                class="w-full cursor-pointer px-4 py-3 text-start text-sm hover:bg-gray-100 {f.id ===
                 active
                   ? 'bg-white font-semibold'
                   : ''}"
@@ -322,7 +322,7 @@
       <div class="relative flex-1 overflow-auto p-6">
         <button
           on:click={close}
-          class="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+          class="absolute top-4 end-4 text-gray-500 hover:text-gray-700"
         >
           <span class="material-symbols-outlined">close</span>
         </button>

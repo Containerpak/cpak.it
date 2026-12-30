@@ -1,4 +1,6 @@
 <script>
+  import * as m from "$lib/paraglide/messages.js";
+
   const projects = [
     {
       name: "Bottles",
@@ -96,7 +98,7 @@
       id="project-strip-title"
       class="mb-8 text-center text-xs font-semibold tracking-[0.18em] text-gray-500 uppercase"
     >
-      Projects and technologies around cpak
+      {m.projects_around_title()}
     </p>
 
     <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-10">
@@ -106,8 +108,8 @@
           target="_blank"
           rel="noopener noreferrer"
           class="project-link flex min-h-12 w-[calc(50%-1rem)] items-center justify-center sm:w-[calc(33.333%-1.5rem)] lg:w-auto lg:flex-1"
-          aria-label={`Visit ${project.name}`}
-          title={`Visit ${project.name}`}
+          aria-label={m.projects_visit({ name: project.name })}
+          title={m.projects_visit({ name: project.name })}
         >
           <span class={`project-logo ${project.className}`}>
             <img

@@ -2,6 +2,12 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
+html[lang="ar"],
+html[lang="ar"] body,
+html[dir="rtl"] {
+  font-family: "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
+
 body {
   min-height: 100vh;
   background: #ffffff;
@@ -10,6 +16,10 @@ body {
   transition:
     background-color 160ms ease,
     color 160ms ease;
+}
+
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
 }
 
 .theme-logo-dark {
@@ -245,7 +255,8 @@ html[data-theme="dark"] .text-yellow-800 {
 }
 .doc-body ul,
 .doc-body ol {
-  margin: 0 0 1.5rem 1.4rem;
+  margin-block: 0 1.5rem;
+  margin-inline: 1.4rem 0;
 }
 .doc-body ul {
   list-style: disc;
@@ -255,7 +266,7 @@ html[data-theme="dark"] .text-yellow-800 {
 }
 .doc-body li {
   margin: 0.4rem 0;
-  padding-left: 0.3rem;
+  padding-inline-start: 0.3rem;
 }
 .doc-body code {
   border-radius: 0.35rem;
@@ -263,6 +274,8 @@ html[data-theme="dark"] .text-yellow-800 {
   padding: 0.12rem 0.35rem;
   color: #1e3a8a;
   font-size: 0.9em;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 .doc-body pre {
   position: relative;
@@ -274,12 +287,15 @@ html[data-theme="dark"] .text-yellow-800 {
   color: #e2e8f0;
   font-size: 0.875rem;
   line-height: 1.65;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
 }
 .doc-body pre[data-language]::before {
   content: attr(data-language);
   position: absolute;
   top: 0.65rem;
-  right: 0.85rem;
+  inset-inline-end: 0.85rem;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -294,8 +310,11 @@ html[data-theme="dark"] .text-yellow-800 {
 .doc-body blockquote,
 .doc-body .callout {
   margin: 1.75rem 0;
-  border-left: 3px solid #4670ec;
-  border-radius: 0 0.75rem 0.75rem 0;
+  border-inline-start: 3px solid #4670ec;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0.75rem;
+  border-end-end-radius: 0.75rem;
+  border-end-start-radius: 0;
   background: #eef3ff;
   padding: 1rem 1.2rem;
 }
@@ -324,7 +343,7 @@ html[data-theme="dark"] .text-yellow-800 {
 .doc-body th {
   background: #f8fafc;
   color: #0f172a;
-  text-align: left;
+  text-align: start;
   font-weight: 650;
 }
 .doc-body th,

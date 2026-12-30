@@ -61,7 +61,7 @@
   </summary>
 
   <div
-    class="theme-popover absolute top-12 right-0 z-50 w-44 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl"
+    class="theme-popover absolute end-0 top-12 z-50 w-44 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl"
   >
     {#each options as option}
       <button
@@ -69,7 +69,7 @@
         on:click={() => select(option.value)}
         aria-current={preference === option.value ? "true" : undefined}
         class:theme-option-selected={preference === option.value}
-        class="theme-option flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition"
+        class="theme-option flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-sm transition"
       >
         <span class="material-symbols-outlined text-[20px]">{option.icon}</span>
         <span class="flex-1">{option.label}</span>

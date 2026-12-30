@@ -10,7 +10,7 @@
 	<section class="mx-auto flex max-w-7xl flex-col items-center gap-20 px-6 pt-28 pb-36 lg:flex-row">
 		<img src="/cpak-isometric-cubes-red.svg" alt="Error illustration" class="w-96 lg:w-[28rem]" />
 
-		<div class="text-center lg:text-left">
+		<div class="text-center lg:text-start">
 			<h1 class="text-6xl leading-tight font-extrabold tracking-tight text-gray-900 lg:text-7xl">
 				{status === 404 ? 'Page Not Found' : 'Something Went Wrong'}
 			</h1>

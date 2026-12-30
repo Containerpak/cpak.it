@@ -10,17 +10,17 @@
 </script>
 
 <Seo
-	title={`${data.category} applications for Linux | cpak Store`}
+	title={m.store_category_seo_title({ category: data.categoryLabel })}
 	description={data.description}
 	path={data.path}
 	structuredData={data.schema}
 />
 
 <div class="mx-auto max-w-7xl px-6 py-16">
-	<nav class="mb-8 flex items-center gap-2 text-sm text-gray-500" aria-label="Breadcrumb">
-		<a href="/store" class="hover:text-[#3E7BFF]">Store</a>
-		<span class="material-symbols-outlined text-base">chevron_right</span>
-		<span>{data.category}</span>
+	<nav class="mb-8 flex items-center gap-2 text-sm text-gray-500" aria-label={m.store_breadcrumb()}>
+		<a href="/store" class="hover:text-[#3E7BFF]">{m.footer_store()}</a>
+		<span class="material-symbols-outlined rtl-flip text-base">chevron_right</span>
+		<span>{data.categoryLabel}</span>
 	</nav>
 	<div class="mb-10 flex items-center gap-4">
 		<div
@@ -32,10 +32,10 @@
 			</span>
 		</div>
 		<div>
-			<h1 class="text-4xl font-extrabold text-gray-900">{data.category}</h1>
+			<h1 class="text-4xl font-extrabold text-gray-900">{data.categoryLabel}</h1>
 			<p class="mt-2 max-w-2xl text-base text-gray-600">{data.description}</p>
 			<p class="mt-1 text-lg text-gray-600">
-				{total} package{total !== 1 ? 's' : ''}{data.flathub?.total ? '*' : ''}
+				{m.store_category_package_count({ count: String(total) })}{data.flathub?.total ? '*' : ''}
 			</p>
 		</div>
 	</div>
@@ -54,14 +54,14 @@
 		<section class={data.packages.length && data.flathub.page === 1 ? 'mt-16' : ''}>
 			<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
 				<div>
-					<h2 class="text-2xl font-bold text-gray-900">From Flathub</h2>
+					<h2 class="text-2xl font-bold text-gray-900">{m.store_from_flathub()}</h2>
 					<p class="mt-1 text-gray-600">
-						cpak installs these into its own sandbox, without Flatpak on the system.
-						<a href="/docs/flathub" class="font-semibold text-[#3E7BFF] hover:underline">How it works</a>
+						{m.store_from_flathub_intro()}
+						<a href="/docs/flathub" class="font-semibold text-[#3E7BFF] hover:underline">{m.store_how_it_works()}</a>
 					</p>
 				</div>
 				{#if data.flathub.pages > 1}
-					<p class="text-sm text-gray-500">Page {data.flathub.page} of {data.flathub.pages}</p>
+					<p class="text-sm text-gray-500">{m.store_page_of({ page: String(data.flathub.page), pages: String(data.flathub.pages) })}</p>
 				{/if}
 			</div>
 			<ul class="grid auto-rows-[19rem] gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -83,19 +83,19 @@
 				{/each}
 			</ul>
 			{#if data.flathub.pages > 1}
-				<nav class="mt-10 flex items-center justify-center gap-3" aria-label="Flathub pages">
+				<nav class="mt-10 flex items-center justify-center gap-3" aria-label={m.store_flathub_pages()}>
 					{#if data.flathub.page > 1}
 						<a
 							href={`${data.path}?page=${data.flathub.page - 1}`}
 							class="rounded-full border border-slate-200 bg-white px-5 py-2 font-semibold text-gray-700 hover:border-[#3E7BFF] hover:text-[#3E7BFF]"
-							>Previous</a
+							>{m.previous()}</a
 						>
 					{/if}
 					{#if data.flathub.page < data.flathub.pages}
 						<a
 							href={`${data.path}?page=${data.flathub.page + 1}`}
 							class="rounded-full bg-[#3E7BFF] px-5 py-2 font-semibold text-white hover:brightness-110"
-							>More from Flathub</a
+							>{m.store_more_from_flathub()}</a
 						>
 					{/if}
 				</nav>

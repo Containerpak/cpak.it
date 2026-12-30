@@ -168,7 +168,7 @@
   </header>
 
   <div class="grid min-h-[34rem] lg:grid-cols-2">
-    <div class="min-w-0 border-b border-slate-800 lg:border-r lg:border-b-0">
+    <div class="min-w-0 border-b border-slate-800 lg:border-e lg:border-b-0">
       <div class="flex border-b border-slate-800 bg-slate-900">
         <button
           type="button"

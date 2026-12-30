@@ -19,7 +19,7 @@
       href="/announcements"
       class="inline-flex items-center gap-1 text-sm font-semibold text-[#3E7BFF] hover:text-[#3158c7]"
     >
-      <span class="material-symbols-outlined text-base">arrow_back</span>
+      <span class="material-symbols-outlined rtl-flip text-base">arrow_back</span>
       Announcements
     </a>
     <p
@@ -69,30 +69,30 @@
       </p>
 
       <div class="overflow-x-auto">
-        <table class="w-full border-collapse text-left text-base">
+        <table class="w-full border-collapse text-start text-base">
           <thead>
             <tr class="border-b border-slate-300 text-gray-900">
-              <th class="py-3 pr-5 font-semibold">Manifest</th>
-              <th class="py-3 pr-5 font-semibold">Network boundary</th>
+              <th class="py-3 pe-5 font-semibold">Manifest</th>
+              <th class="py-3 pe-5 font-semibold">Network boundary</th>
               <th class="py-3 font-semibold">Host localhost</th>
             </tr>
           </thead>
           <tbody>
             <tr class="border-b border-slate-200">
-              <td class="py-3 pr-5"><code>network: false</code></td>
-              <td class="py-3 pr-5">Private, with no external route</td>
+              <td class="py-3 pe-5"><code>network: false</code></td>
+              <td class="py-3 pe-5">Private, with no external route</td>
               <td class="py-3">Blocked</td>
             </tr>
             <tr class="border-b border-slate-200">
-              <td class="py-3 pr-5"><code>network: true</code></td>
-              <td class="py-3 pr-5">Private, with internet and LAN access</td>
+              <td class="py-3 pe-5"><code>network: true</code></td>
+              <td class="py-3 pe-5">Private, with internet and LAN access</td>
               <td class="py-3">Blocked</td>
             </tr>
             <tr>
-              <td class="py-3 pr-5">
+              <td class="py-3 pe-5">
                 <code>network: true</code> + <code>hostNetwork: true</code>
               </td>
-              <td class="py-3 pr-5">Shared with the host</td>
+              <td class="py-3 pe-5">Shared with the host</td>
               <td class="py-3">Available</td>
             </tr>
           </tbody>
@@ -129,7 +129,7 @@
         class="inline-flex items-center gap-2 rounded-full bg-[#3E7BFF] px-6 py-3 font-semibold text-white transition hover:brightness-110"
       >
         Read the network permissions
-        <span class="material-symbols-outlined">arrow_forward</span>
+        <span class="material-symbols-outlined rtl-flip">arrow_forward</span>
       </a>
       <a
         href="https://github.com/Containerpak/cpak/releases/tag/v2.11.1"

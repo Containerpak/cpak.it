@@ -70,7 +70,7 @@
           >
             {path.label}
             <span
-              class="material-symbols-outlined text-lg transition group-hover:translate-x-1"
+              class="material-symbols-outlined rtl-flip text-lg transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
               >arrow_forward</span
             >
           </span>
@@ -85,10 +85,10 @@
     {#if group.articles.length}
       <section id={group.id} class="scroll-mt-24">
         <div class="max-w-3xl">
-          <h2 class="text-3xl font-bold tracking-tight text-gray-950">
+          <h2 dir="auto" class="text-3xl font-bold tracking-tight text-gray-950">
             {group.title}
           </h2>
-          <p class="mt-2 text-lg leading-7 text-gray-600">
+          <p dir="auto" class="mt-2 text-lg leading-7 text-gray-600">
             {group.description}
           </p>
         </div>
@@ -98,21 +98,22 @@
           {#each group.articles as article}
             <a
               href={`/docs/${article.slug}`}
-              class="group border-b border-slate-200 p-6 transition last:border-b-0 hover:bg-slate-50 md:border-r md:[&:nth-child(2n)]:border-r-0 md:[&:nth-last-child(-n+2)]:border-b-0"
+              class="group border-b border-slate-200 p-6 transition last:border-b-0 hover:bg-slate-50 md:border-e md:[&:nth-child(2n)]:border-e-0 md:[&:nth-last-child(-n+2)]:border-b-0"
             >
               <div class="flex items-start justify-between gap-5">
                 <div>
                   <h3
+                    dir="auto"
                     class="text-lg font-semibold text-gray-950 group-hover:text-[#4670EC]"
                   >
                     {article.title}
                   </h3>
-                  <p class="mt-2 text-sm leading-6 text-gray-600">
+                  <p dir="auto" class="mt-2 text-sm leading-6 text-gray-600">
                     {article.description}
                   </p>
                 </div>
                 <span
-                  class="material-symbols-outlined mt-1 text-xl text-slate-400"
+                  class="material-symbols-outlined rtl-flip mt-1 text-xl text-slate-400"
                   >arrow_forward</span
                 >
               </div>

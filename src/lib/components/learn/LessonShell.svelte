@@ -77,7 +77,7 @@
 <div class="flex min-h-[calc(100vh-4rem)]">
   {#if railShown}
     <aside
-      class="hidden w-72 shrink-0 self-stretch border-r border-slate-200 bg-slate-50 lg:block"
+      class="hidden w-72 shrink-0 self-stretch border-e border-slate-200 bg-slate-50 lg:block"
     >
       <div class="sticky top-0 max-h-screen overflow-y-auto px-5 py-8">
         <CourseRail {course} current={lesson.slug} {done} />
@@ -129,7 +129,7 @@
         onclick={() => (panelOpen = !panelOpen)}
         aria-expanded={panelOpen}
         aria-controls="course-panel"
-        class="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-medium text-gray-900"
+        class="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-start text-sm font-medium text-gray-900"
       >
         <span class="flex items-center gap-2">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
@@ -176,7 +176,7 @@
         >
           {lesson.title}
         </h1>
-        <div class="doc-body mt-6">
+        <div class="doc-body mt-6" dir="auto">
           {@render children()}
         </div>
       </article>
@@ -246,7 +246,7 @@
           href={place.previous.href}
           class="inline-flex min-w-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-900 hover:bg-slate-100"
         >
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+          <span class="material-symbols-outlined rtl-flip text-[18px]" aria-hidden="true"
             >arrow_back</span
           >
           <span class="truncate">{m.previous()}</span>
@@ -256,7 +256,7 @@
           href={course.href}
           class="inline-flex min-w-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-900 hover:bg-slate-100"
         >
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+          <span class="material-symbols-outlined rtl-flip text-[18px]" aria-hidden="true"
             >arrow_back</span
           >
           <span class="truncate">
@@ -275,7 +275,7 @@
           <span class="truncate">
             {m.next_page()}<span class="hidden sm:inline">: {place.next.title}</span>
           </span>
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+          <span class="material-symbols-outlined rtl-flip text-[18px]" aria-hidden="true"
             >arrow_forward</span
           >
         </a>
@@ -286,7 +286,7 @@
           class="inline-flex min-w-0 items-center gap-2 rounded-full bg-[#3E7BFF] px-6 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
         >
           <span class="truncate">{m.finish_course()}</span>
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+          <span class="material-symbols-outlined rtl-flip text-[18px]" aria-hidden="true"
             >arrow_forward</span
           >
         </a>

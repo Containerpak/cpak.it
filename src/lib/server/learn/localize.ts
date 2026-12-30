@@ -1,16 +1,19 @@
+import ar from "./translations/ar.json";
 import es from "./translations/es.json";
 import it from "./translations/it.json";
 
-type Locale = "en" | "es" | "it";
+export type Locale = "en" | "es" | "it" | "ar";
 
-const translations = { es, it } as const;
+const translations: Record<Exclude<Locale, "en">, Record<string, string>> = {
+  es,
+  it,
+  ar,
+};
 
 export function localizeLearn<T>(value: T, locale: Locale): T {
   if (locale === "en") return value;
   if (typeof value === "string") {
-    return (translations[locale][
-      value as keyof (typeof translations)[typeof locale]
-    ] ?? value) as T;
+    return (translations[locale][value] ?? value) as T;
   }
   if (Array.isArray(value)) {
     return value.map((item) => localizeLearn(item, locale)) as T;

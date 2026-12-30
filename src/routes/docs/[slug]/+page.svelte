@@ -80,8 +80,8 @@
   <aside class="hidden lg:block">
     <nav
       bind:this={documentationNavigation}
-      class="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto pr-5"
-      aria-label="Documentation"
+      class="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto pe-5"
+      aria-label={m.documentation()}
     >
       <a
         href="/docs"
@@ -126,21 +126,22 @@
 
   <main class="min-w-0">
     <div class="flex items-center gap-2 text-sm text-slate-500">
-      <a href="/docs" class="hover:text-[#4670EC]">Docs</a>
-      <span class="material-symbols-outlined text-base">chevron_right</span>
+      <a href="/docs" class="hover:text-[#4670EC]">{m.docs()}</a>
+      <span class="material-symbols-outlined rtl-flip text-base">chevron_right</span>
       <span
         >{data.groups.find((group) => group.id === article.section)
           ?.title}</span
       >
     </div>
     <h1
+      dir="auto"
       class="mt-6 text-4xl font-extrabold tracking-tight text-gray-950 sm:text-5xl"
     >
       {article.title}
     </h1>
-    <p class="mt-5 text-xl leading-8 text-gray-600">{article.description}</p>
+    <p dir="auto" class="mt-5 text-xl leading-8 text-gray-600">{article.description}</p>
 
-    <article class="doc-body mt-12">
+    <article class="doc-body mt-12" dir="auto">
       {@html body}
     </article>
 
@@ -157,7 +158,7 @@
         </a>
       {:else}<span></span>{/if}
       {#if data.next}
-        <a href={`/docs/${data.next.slug}`} class="doc-pagination text-right">
+        <a href={`/docs/${data.next.slug}`} class="doc-pagination text-end">
           <span
             class="text-xs font-semibold tracking-wide text-slate-500 uppercase"
             >{m.next_page()}</span
@@ -185,13 +186,13 @@
   </main>
 
   <aside class="hidden xl:block">
-    <nav class="sticky top-6" aria-label="On this page">
+    <nav class="sticky top-6" aria-label={m.on_this_page()}>
       <p class="text-xs font-bold tracking-wide text-slate-500 uppercase">
         {m.on_this_page()}
       </p>
-      <ul class="mt-3 space-y-2 border-l border-slate-200 pl-4">
+      <ul class="mt-3 space-y-2 border-s border-slate-200 ps-4">
         {#each headings as heading}
-          <li class:pl-3={heading.level === 3}>
+          <li class:ps-3={heading.level === 3}>
             <a
               href={`#${heading.id}`}
               class="text-sm leading-5 text-slate-600 hover:text-[#4670EC]"

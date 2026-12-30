@@ -12,6 +12,11 @@ import {
   repositoryUrl,
   storeAssetBase,
 } from "$lib/store";
+import { getLocale } from "$lib/paraglide/runtime.js";
+import {
+  localizeCategory,
+  localizeCategoryDescription,
+} from "$lib/store-i18n";
 
 type CpakSpec = {
   version: string;
@@ -84,12 +89,22 @@ export const load: PageLoad = async ({ fetch, params, setHeaders }) => {
       response.ok ? [`${assetBase}/screenshot-${index + 1}.webp`] : [],
     );
 
+  const locale = getLocale();
   const description =
     manifest.description?.trim() ||
     match.entry.description?.trim() ||
     cpak.description?.trim() ||
-    `Install ${match.entry.name} on Linux with cpak.`;
+    (locale === "ar"
+      ? `ثبّت ${match.entry.name} على Linux باستخدام cpak.`
+      : `Install ${match.entry.name} on Linux with cpak.`);
   const canonicalPath = `/store/apps/${params.slug}`;
+  const categoryLabel = localizeCategory(match.category, locale);
+  const categoryDescription = localizeCategoryDescription(
+    match.category,
+    locale,
+    CATEGORY_DESCRIPTIONS[match.category] ??
+      "Linux applications packaged for cpak.",
+  );
   const categoryMeta = store.categories[match.category] ?? {
     icon: "inventory_2",
     color: "#64748b",
@@ -146,13 +161,13 @@ export const load: PageLoad = async ({ fetch, params, setHeaders }) => {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Store",
+            name: locale === "ar" ? "المتجر" : "Store",
             item: `${SITE_URL}/store`,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: match.category,
+            name: categoryLabel,
             item: `${SITE_URL}/store/${encodeURIComponent(match.category)}`,
           },
           {
@@ -166,13 +181,12 @@ export const load: PageLoad = async ({ fetch, params, setHeaders }) => {
     ],
   });
 
-  setHeaders({ "cache-control": "public, max-age=300, s-maxage=3600" });
+  setHeaders({ "cache-control": "private, max-age=300", vary: "Cookie" });
 
   return {
     category: match.category,
-    categoryDescription:
-      CATEGORY_DESCRIPTIONS[match.category] ??
-      "Linux applications packaged for cpak.",
+    categoryLabel,
+    categoryDescription,
     categoryMeta,
     canonicalPath,
     schema,

@@ -56,16 +56,20 @@ export function verifyPath(code: string) {
   return `/verify/${code}`;
 }
 
+const DATE_LOCALES: Record<string, string> = {
+  en: "en-GB",
+  es: "es-ES",
+  it: "it-IT",
+  ar: "ar-SA",
+};
+
 export function longDate(value: string) {
   const locale = getLocale();
-  return new Date(value).toLocaleDateString(
-    locale === "it" ? "it-IT" : locale === "es" ? "es-ES" : "en-GB",
-    {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    },
-  );
+  return new Date(value).toLocaleDateString(DATE_LOCALES[locale] ?? "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 }
 
 export function issuerLine(entry: Held) {

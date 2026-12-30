@@ -93,7 +93,7 @@
           class="mt-5 inline-flex items-center gap-2 rounded-full bg-[#4670EC] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#3158c7] focus-visible:ring-2 focus-visible:ring-[#3E7BFF] focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {way}
-          <span class="material-symbols-outlined text-lg" aria-hidden="true"
+          <span class="material-symbols-outlined rtl-flip text-lg" aria-hidden="true"
             >arrow_forward</span
           >
         </a>
@@ -172,7 +172,7 @@
               class="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-900 px-5 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-900 hover:text-white"
             >
               {m.sit_exam()}
-              <span class="material-symbols-outlined text-base" aria-hidden="true"
+              <span class="material-symbols-outlined rtl-flip text-base" aria-hidden="true"
                 >arrow_forward</span
               >
             </a>
